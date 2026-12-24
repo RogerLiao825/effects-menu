@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>特效點菜單</title>
+<meta name="claude:search" content="給用 Claude 剪直式短影音的人看的特效菜單：精選 10 招，每招有示範影片和可以複製的指令。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16150f);--ink:light-dark(#15140f,#f6f3e6);--soft:light-dark(#5a574a,#b9b49f);--line:light-dark(#d9d5c4,#3c392c);--box:light-dark(#f4f1e4,#242217);--red:light-dark(#c8281c,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+.in{max-width:1120px;margin:auto;padding-inline:20px}
+header{background:#F7812E;color:#15140f}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-block:44px}
+h1{font-size:clamp(40px,7vw,64px);font-weight:900;line-height:1.05}
+header p{margin-top:16px;font-size:17px;max-width:30em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio .v:nth-child(2){margin-top:28px}.trio .v:nth-child(3){margin-top:56px}
+.v{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:9/16;cursor:pointer}
+.v video{display:block;width:100%;height:100%;object-fit:cover}
+.v span{position:absolute;left:8px;bottom:8px;background:#15140f;color:#fff;font-weight:700;font-size:13px;line-height:1;font-family:inherit;padding:8px 10px;border-radius:99px}
+h2{font-size:30px;font-weight:900;line-height:1.25}
+.pick{padding-top:36px}
+.nav{position:sticky;top:0;z-index:3;background:var(--bg);margin-top:14px;padding-block:10px;border-bottom:1px solid var(--line)}
+.find{position:relative;max-width:440px}
+.find input{display:block;width:100%;min-height:48px;padding:8px 76px 8px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;font:inherit;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.find button{position:absolute;right:4px;top:4px;height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--box);color:inherit;font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.find button[hidden]{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs button{flex:none;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:inherit;font-weight:700;font-size:16px;line-height:1.3;font-family:inherit;white-space:nowrap;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#F7812E;color:#15140f;border-color:#15140f}
+.tabs small{font-size:14px;font-weight:400;margin-left:6px}
+.res{padding-top:14px}
+#say{color:var(--soft)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 18px;padding-block:12px 20px;align-items:start}
+.card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.card[hidden],.grp[hidden]{display:none}
+.grp{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:3px solid var(--ink);font-size:24px;font-weight:900;line-height:1.3}
+.grp small{font-size:15px;font-weight:400;color:var(--soft);margin-left:10px}
+.card video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:12px}
+.card b{display:block;margin-top:10px;font-size:19px;font-weight:900;line-height:1.3}
+.card i{display:block;font-style:normal;font-size:15px;line-height:1.5;color:var(--soft);margin-top:3px}
+.card:hover b{text-decoration:underline}
+.card em{display:none}
+#list.top{counter-reset:n}
+#list.top .card{position:relative;counter-increment:n}
+#list.top .card b::before{content:counter(n);display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:#F7812E;color:#15140f;font-size:17px;line-height:1;vertical-align:2px}
+#list.top .card.one{grid-column:span 2;grid-row:span 2}
+#list.top .card.one b::before{width:44px;height:44px;font-size:25px;margin-right:10px;vertical-align:3px}
+#list.top .card.one b{font-size:28px;margin-top:14px}
+#list.top .card.one i{font-size:17px}
+dialog{width:min(940px,100%);max-width:100%;max-height:92dvh;margin:auto;padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0/.65)}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;background:#F7812E;color:#15140f}
+.bar h2{font-size:22px}
+.shut{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#15140f;color:#fff;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+.start{background:var(--box);padding-block:44px;margin-top:32px;scroll-margin-top:0}
+.start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px}
+.start ul{padding-left:1.2em;margin-top:14px}.start li{margin-bottom:8px}
+article{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 20px 28px;align-items:start}
+.use{font-size:18px;font-weight:700}
+.first{margin-top:14px;font-size:15px}.first a{color:inherit;font-weight:700}
+header .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;background:#15140f;color:#fff;font-weight:700;text-decoration:none}
+header .btn:hover{text-decoration:underline}
+.steps{list-style:none;padding:0;margin-top:20px;counter-reset:s}
+.steps li{position:relative;counter-increment:s;padding:0 0 22px 58px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#F7812E;color:#15140f;font-weight:900;font-size:20px;line-height:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:2px;background:var(--line)}
+.steps b{display:block;font-size:19px;font-weight:900;line-height:1.5}
+.note{color:var(--soft);font-size:15px}
+.why,.trap{margin-top:12px;max-width:42em}
+.trap b{color:var(--red)}
+.src{color:var(--soft);font-size:14px;margin-top:10px}
+.cmd{margin-top:18px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg)}
+.cmd div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.copy{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#F7812E;color:#15140f;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer}
+.cmd pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.7;font-family:inherit}
+:focus-visible{outline:3px solid #1766d1;outline-offset:2px}
+footer{background:#F7812E;color:#15140f;padding-block:40px;margin-top:44px}
+footer ul{padding-left:1.2em;margin-top:12px;max-width:46em}
+@media(min-width:1000px){.nav .in{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}.find{order:2}.tabs{margin-top:0;gap:6px}.tabs button{min-height:40px;padding:4px 12px;font-size:15px}.tabs small{font-size:13px;margin-left:4px}}
+@media(min-width:761px) and (max-width:999px){.nav{position:static}}
+@media(max-width:760px){header .in,.start .in{grid-template-columns:minmax(0,1fr)}header .in{padding-block:26px}header p{margin-top:10px;font-size:16px}header .in{gap:20px}.trio{gap:8px}.trio .v{aspect-ratio:3/4;border-radius:10px}.trio .v:nth-child(n){margin-top:0}.trio .v video{object-position:50% 22%}#list.top .card.one{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;grid-template-rows:auto auto 1fr}#list.top .card.one video{grid-row:1/4}#list.top .card.one b{font-size:24px;margin-top:4px}#list.top .card.one b::before{display:grid;margin:0 0 10px}#list.top .card.one i{font-size:16px}#list.top .card.one em{display:block;font-style:normal;font-size:15px;line-height:1.6;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}h2{font-size:26px}.pick{padding-top:22px}.nav{margin-top:10px;padding-block:8px}.find{max-width:none}.tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:8px -20px 0;padding:2px 20px}.tabs::-webkit-scrollbar{display:none}.tabs button{font-size:15px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.card b{font-size:17px}dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}article{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 16px 32px}article>.v{max-width:220px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nav{display:none}.more{margin-top:44px;padding-block:44px;border-top:3px solid var(--ink);text-align:center}.more p{margin-top:10px}.more button{margin-top:20px;min-height:52px;padding:8px 26px;border:0;border-radius:10px;background:#F7812E;color:#15140f;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}.more button:disabled{background:var(--box);color:inherit;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>特效點菜單</h1>
+  <p>精選 10 招直式短影音特效，都實際做過。點開一招，把指令複製給你的 Claude，換成你的影片和內容。</p>
+  <p><a class="btn" href="#start">第一次用？3 步就能開始</a></p></div>
+  <div class="trio" id="trio"></div>
+</div></header>
+
+<main class="menu" id="menu">
+<div class="pick in"><h2>挑一招，開始做</h2></div>
+<div class="nav" id="nav"><div class="in">
+  <div class="find" role="search"><input type="search" id="q" aria-label="找特效" placeholder="找特效：月曆、打勾" autocomplete="off" enterkeyhint="search"><button type="button" id="clear" hidden>清除</button></div>
+  <div class="tabs" id="tabs"></div>
+</div></div>
+<div class="in res"><p id="say" aria-live="polite"></p><div id="list"></div></div>
+</main>
+
+<section class="start" id="start"><div class="in">
+  <div><h2>第一次用，照這 3 步</h2>
+  <ol class="steps">
+    <li><b>在放影片的資料夾打開 Claude</b>要用能讀你電腦檔案、能跑程式的版本（像 Claude Code），一般聊天視窗做不了。</li>
+    <li><b>貼上開工指令</b>它會檢查你的電腦缺什麼工具，問過你才裝。</li>
+    <li><b>回來挑一招，複製貼上</b>一次貼一招。先看幾張試做圖，滿意再做整段。</li>
+  </ol>
+  <p class="note">我們是在 Mac 上做的，Windows 沒有測過，去背和字型要請 Claude 換成適合的。</p></div>
+  <div class="cmd"><div>開工指令<button class="copy" id="copy-base" data-k="base">複製</button></div><pre id="p-base"></pre></div>
+</div></section>
+
+<section class="more"><div class="in"><h2>完整版有 159 招</h2><p>完整版還沒開賣。想要的話按一下，讓我知道有多少人想要。</p><button type="button" id="want">我想要完整版</button><p class="note" id="want-say" aria-live="polite"></p></div></section>
+
+<footer><div class="in"><h2>讓畫面不像套版的 5 件事</h2><ul>
+  <li>這裡給的是做法，不是長相。背景、顏色、道具要跟著你的主題換。</li>
+  <li>一個時間點只有一個主角，做大。一支片挑 2 到 3 招就夠。</li>
+  <li>畫面跟著話走：講到那個字，東西才出現。</li>
+  <li>重點至少停 1 秒，觀眾才看得完。</li>
+  <li>數字用真的，試算要寫清楚假設。</li>
+</ul></div></footer>
+
+<dialog id="box" aria-labelledby="box-n"><div class="bar"><h2 id="box-n"></h2><button class="shut" type="button" id="shut">關閉</button></div><div id="box-in"></div></dialog>
+
+<script>
+{
+const base=`我要用你幫我剪直式短影音，之後會一次貼一招特效給你做。請先準備好：
+
+1. 檢查這台電腦有沒有這些工具，缺的列給我看，說明用途，我同意再裝：
+   - ffmpeg（要有燒字幕功能 libass 的版本）
+   - Python，加上 Pillow、numpy、faster-whisper（把說話轉成文字，並拿到每個字的時間）
+   - Node.js（做網頁動畫，再輸出成影片時用）
+   - 人像去背工具：Mac 可以用內建的 Apple Vision，其他電腦請你推薦免費、能在自己電腦上跑的
+2. 問我影片檔在哪裡。原始檔不要改，所有輸出放新資料夾。
+3. 之後每一招都照這個規格：
+   - 1080×1920、每秒 30 格、H.264＋AAC
+   - 重要的字和圖放在左右 80～1000、上面 200 以下的範圍，字幕底部不要低於 1500，才不會被 IG 的按鈕和帳號蓋住
+   - 字幕用繁體中文、粗體、黑邊，一行最多 8 個字，不要壓到嘴巴
+   - 所有動作的時間，對準我說到那個字的時間
+   - 音效要比人聲小，不要蓋到字
+4. 每一招先出 3～5 張試做圖給我看，我說可以再做整段。做完自己抽幾格檢查：字有沒有被切掉、人的邊緣乾不乾淨、東西有沒有疊在一起。
+
+準備好就告訴我，先不要開始剪。`;
+const fx=[
+ {
+  "id": "instant",
+  "n": "背景瞬間換掉",
+  "s": "第 0 秒是房間，馬上變成單色",
+  "u": "「月領一萬，要存多少？」這種，影片的第一句話。",
+  "w": "前一刻還是普通的房間，突然整個變色，手指就停下來了。",
+  "t": "第 0 格沒有標題。大字從第一格就要在。",
+  "c": "靈感來自 IG：justyn.ai",
+  "p": "請幫我做「背景瞬間換掉」。\n\n第一行大字：〔月領 1 萬〕\n第二行大字：〔要存多少？〕\n換成什麼顏色：〔綠色〕\n\n做法：\n- 第 0 格是原本拍的畫面，頭的上方已經有一行大字。\n- 約 0.15 秒後，新的背景色從人的後面往外擴成一個大圓，0.25 秒內蓋滿。\n- 人留在最前面，同時往下移一點，頭的上方空出來。\n- 大字跟著放大到定位。\n- 講到問題，第二行換一個顏色彈出來。\n\n檢查：換背景的時候人沒有跳一下；頭髮、耳朵旁邊沒有留下房間的顏色；第 0 格就讀得到標題。"
+ },
+ {
+  "id": "behind",
+  "n": "頭後大字",
+  "s": "一個數字就是重點",
+  "u": "「本金要 120 萬」這種，一個數字或一個詞就講完的句子。",
+  "w": "大字放在人和背景中間，頭壓到字的下緣，馬上有前後感。",
+  "t": "頭蓋掉太多，字就認不出來。筆畫多的字放兩邊，中間那個字最容易被擋。",
+  "c": "靈感來自 IG：sherwins_not_home、kwons_en、justyn.ai、omgadrian",
+  "p": "請幫我做「頭後大字」。\n\n句子：〔貼上口播那句，或告訴我第幾秒到第幾秒〕\n大字：〔例如 10% → 120萬，最多 4 個字〕\n\n做法：\n- 把人去背，由後到前疊：背景 → 大字 → 人 → 字幕。\n- 大字寬度約佔畫面八成，放在頭的上方，讓頭頂剛好壓到字的下緣。\n- 字做出厚度：側面用深一點的同色疊出來，加一點往下的影子。答案用金屬金色，其他用米白。\n- 講到那個字的前 2～3 格出現，從 1.15 倍縮到 1 倍，約 0.2 秒停住。\n- 換下一個大字時，舊的往上推走。每個大字至少停 1 秒。\n- 背景用跟主題有關的照片，調暗、模糊，讓字跳出來。\n\n檢查：每個字至少露出一半以上；頭髮、眼鏡邊緣放大看有沒有殘留；第 0 格不要放音效，會蓋掉第一個字。"
+ },
+ {
+  "id": "receipt",
+  "n": "單據當場扣錢",
+  "s": "帳面和實拿差很多",
+  "u": "「少這一行，少領 3 萬 6」這種，本來有、後來被扣掉的句子。理賠、配息、薪資單都能用。",
+  "w": "觀眾看著錢一筆一筆被扣掉，比直接講「少領」有感覺。",
+  "t": "一次全部出現就變成一張表。一次只多一樣，先給全額，再扣，最後才出實拿。",
+  "c": "靈感來自 IG：lukyytt91",
+  "p": "請幫我做「單據當場扣錢」。\n\n句子：〔例如：少這一行，會少領 3 萬 6 千元〕\n單據：〔例如：理賠通知單、配息單、薪資單〕\n本來的金額：〔36,000〕　扣掉的原因和金額：〔沒寫「需專人看護」，−36,000〕　實際拿到：〔0 元〕\n\n做法：\n- 先把算式列給我確認，再做動畫。\n- 單色背景。我的頭上方放一張白色單據，下緣做成撕紙的鋸齒，微微歪一點，有影子。\n- 依序出現，一次只多一樣：本來的金額從 0 往上跳 → 扣款那行用紅字加淡紅底刷出來 → 斜斜蓋一個紅色印章 → 畫一條線 → 最大的字寫實際拿到多少。\n- 扣款和印章對準我講到「少領」的時間。印章落下時，單據輕輕震一下。\n- 角落寫上「示意」，不要放真實公司的名字和版型。\n\n檢查：印章有沒有蓋到數字；金額加減對不對；最後的數字至少停 1 秒；蓋章的聲音不要蓋到我說的字。"
+ },
+ {
+  "id": "monthback",
+  "n": "月曆鋪在背後",
+  "s": "一整個月，一天一天亮起來",
+  "u": "「最多給付 30 天」這種，在講天數、每天累積的句子。",
+  "w": "30 格全部亮滿，比說「30 天」有感覺。",
+  "t": "格子的字太小。人會擋住中間，重點放在上面的總數。",
+  "c": "靈感來自 IG：becca.mavie",
+  "p": "請幫我做「月曆鋪在背後」。\n\n每一格：〔1,200〕\n一共幾格：〔30 格〕\n上面的總數：〔36,000〕\n\n做法：\n- 人的後面鋪滿月曆格子，6 欄 5 列，一開始都是暗紫色。\n- 從 1 號開始一格一格亮成黃色，每一格寫當天多少錢。\n- 頭的上方一個大數字，跟著亮的格數往上加。\n- 約 2 秒亮完 30 格。\n- 講到總數，大數字變黃色，彈一下，停到講完。\n\n檢查：亮的格數乘以每天的錢，等於上面的數字；30 格都有亮；大數字停超過 1 秒。"
+ },
+ {
+  "id": "gap",
+  "n": "差距塗滿＋蓋章",
+  "s": "兩個選擇差多少",
+  "u": "「A 有 215 萬，B 有 173 萬，差了 42 萬」這種比較。",
+  "w": "兩條線中間塗滿顏色，「差距」就從一個數字變成一塊面積。",
+  "t": "線要照真正算出來的每一個點畫，不要隨便拉兩條彎線。假設要寫在圖旁邊。",
+  "p": "請幫我做「差距塗滿＋蓋章」。\n\n比較的兩個選擇：〔A：一次投入／B：每月投 1 萬〕\n算法：〔本金、年報酬、年數〕\n口播：〔貼上那一段〕\n\n做法：\n- 先算出 A、B 每一年的金額，列表給我確認，再畫圖。\n- 上半部放圖：左邊有金額刻度、下面有年份、淡淡的格線。A 用粗黃線，B 用灰線。\n- 講到 A 就從左往右畫 A，講到 B 再畫 B，線的末端各標名字。\n- 兩條線畫完，中間用半透明的紅色從左往右塗滿。\n- 講到結果，右邊跳出兩個金額標籤，數字往上跑到定位。\n- 講到「差了 42 萬」時，一個紅色斜章「差 42 萬」從大到小蓋在圖上，配一聲蓋章聲。\n- 人去背放在下半部。假設條件用小字放在圖的正下方。\n\n檢查：標籤的數字和線的終點一樣；兩個數字相減等於章上的數字；章沒有蓋到標籤。"
+ },
+ {
+  "id": "cursorpick",
+  "n": "游標點到那一條",
+  "s": "點一下，告訴你差在哪裡",
+  "u": "「宜休養，還是需專人看護？不一樣的」這種，兩句話看起來很像、意思差很多的句子。",
+  "w": "游標移過去，觀眾的眼睛就跟過去了。",
+  "t": "游標停在字上面，把重點蓋住。點完要移開。",
+  "c": "靈感來自 IG：aistart_up×brec911",
+  "p": "請幫我做「游標點到那一條」。\n\n視窗標題：〔診斷證明書上寫的是〕\n兩句話：〔宜休養一個月、需專人看護一個月〕\n點開的說明：〔只說你要休息、說你需要有人照顧〕\n最後的大字：〔不一樣！〕\n\n做法：\n- 頭的上方放一個淺色的視窗，裡面兩個選項。\n- 念到第一句，游標移過去點一下，那一格變成淡紅色，下面多一行小字。\n- 念到第二句，游標往下移，點一下變成淡綠色，也多一行小字。\n- 點的時候，游標變小一下，旁邊有一圈藍色往外擴。\n- 最後一塊黃色斜牌蓋上來，寫「不一樣！」。\n\n檢查：點的時間對到那句話；游標沒有蓋住字；兩行小字看得清楚。"
+ },
+ {
+  "id": "sticker",
+  "n": "斜貼紙蓋掉",
+  "s": "大家以為不行，其實可以",
+  "u": "「就算家人沒有跟你收錢，一樣可以申請」這種，把擔心反轉過來的句子。",
+  "w": "先把觀眾心裡的擔心寫大，再啪一聲用答案蓋過去，很痛快。",
+  "t": "貼紙太早貼，觀眾還沒讀到上面的字，就沒有反轉。至少先讓他看 1 秒。",
+  "c": "靈感來自 IG：aistart_up、brec911、kwons_en、justyn.ai",
+  "p": "請幫我做「斜貼紙蓋掉」。\n\n句子：〔例如：就算家人沒有跟你收錢，一樣可以申請〕\n擔心的話：〔家人沒收錢，就不能申請？〕　貼紙：〔照樣可以申請〕\n\n做法：\n- 背景用跟主題有關的照片，調成偏藍、偏暗。\n- 頭上方用兩行大字寫出擔心的話，第二行紅色，講到時才出現。\n- 講到答案的第一個字，一條寬寬的黃色膠帶貼紙，從 1.7 倍砸到 1 倍，斜斜蓋住兩行字，約 0.1 秒。\n- 貼上的那一刻整個畫面往下震一下，背景在 0.3 秒內變亮、變暖。\n- 貼紙上下各一條黑線，字用最粗的黑體，左右穿出畫面。\n\n檢查：貼紙的字要完整留在畫面裡；底下的字露一點邊沒關係，但不能讓人讀成別的意思；一支片用一次就好。"
+ },
+ {
+  "id": "shatter",
+  "n": "整片碎掉",
+  "s": "打破一個錯的觀念",
+  "u": "「沒收錢就不能申請？一樣可以」這種，先講大家以為的，再講真相。",
+  "w": "錯的說法寫滿整面牆，講到真相時整片碎開，觀眾會記得哪個是錯的。",
+  "t": "一支片只用一次。碎片飛太久會擋到後面的答案，大約 0.7 秒就要飛完。",
+  "c": "靈感來自 IG：nilltiryaki",
+  "p": "請幫我做「整片碎掉」。\n\n句子：〔例如：就算家人沒有跟你收錢，一樣可以申請〕\n錯的說法：〔沒收錢，就不能申請？〕\n真相：〔可以申請〕\n\n做法：\n- 一開始背景是一整面紅色的牆，上面用很大的白字寫錯的說法，我站在牆前面。\n- 講到真相前約 0.4 秒，從中間往外長出裂縫。\n- 講到真相那個詞，整面牆裂成 80 片左右的不規則碎片，往外飛、邊轉邊往下掉，約 0.7 秒飛完。大部分在我後面，少數幾片從我前面飛過去。\n- 牆後面是一張明亮、模糊的真實場景照片，加上黃色大字寫真相。\n- 配一聲碎裂的聲音，要比我說的話小聲。\n\n檢查：碎片不要停在我臉上；真相的字在碎片飛完後至少停 1 秒；碎裂聲不要蓋到我講的字。"
+ },
+ {
+  "id": "onecolor",
+  "n": "黑白加一個顏色",
+  "s": "只有最重要的詞有顏色",
+  "u": "「強制險連看護費都有賠嗎」這種，整句話只有一個重點的影片，整支都可以用。",
+  "w": "全部都沒有顏色，突然出現一個，想不看都很難。",
+  "t": "到處都用那個顏色。一句話只能有一個詞。",
+  "c": "靈感來自 IG：divyansh.fx_、aarongpt.ai",
+  "p": "請幫我做「黑白加一個顏色」。\n\n白字的部分：〔我們都有保、強制險、但你知道、強制險連〕\n唯一有顏色的詞：〔看護費〕\n那個顏色：〔螢光綠〕\n\n做法：\n- 人去背，改成黑白的。\n- 背景只用全黑和全白，換句子的時候直接切換。\n- 頭的上方放粗黑體大字，黑底用白字，白底用黑字。\n- 講到唯一的重點，換成手寫字、螢光綠，歪一點，下面畫一條同色的線。\n- 大字就是字幕，下面不用再放。整支只有這一個顏色。\n\n檢查：除了那個詞，畫面上沒有別的顏色；手寫字沒有缺字；換底色一秒不超過兩次。"
+ },
+ {
+  "id": "phone",
+  "n": "手機留言畫面",
+  "s": "請觀眾留言拿資料",
+  "u": "片尾的「留言〇〇，我把資料傳給你」。",
+  "w": "把留言、收到私訊、打開資料演一次，觀眾就知道要做什麼、會拿到什麼。",
+  "t": "資料頁一閃就過等於沒放。打開後至少停 1 秒。",
+  "c": "靈感來自 IG：justyn.ai、iamlily.genai、henry.wen",
+  "p": "請幫我做片尾的「手機留言畫面」。\n\n口播：〔例如：留言「月領」，我把試算表傳給你〕\n關鍵字：〔〇〇〕\n資料：〔給我真正資料的截圖或網址〕\n\n做法：\n- 人去背移到左邊，右邊放一支立體的手機，微微側轉，進場後慢慢轉正。\n- 手機裡依序演：打出關鍵字 → 按送出 → 收到私訊卡片 → 點開 → 出現真正的資料頁。\n- 打字對準我講到關鍵字的時間。私訊出現到點開，中間至少 0.8 秒。資料頁最後至少停 1 秒。\n- 人往左移後，如果身體旁邊露出破口，前面放一張桌子之類合理的前景蓋住。\n- 介面自己畫一個簡單的，不要放平台商標，也不要出現真實網友的帳號。\n\n檢查：關鍵字要跟我說明欄寫的一樣；手機裡的字在手機上看得清楚；點擊聲不要壓在人聲的字上。"
+ }
+];
+const kinds=[["詮哥精選","從開場、講數字、做比較到結尾都有。",["instant","behind","receipt","monthback","gap","cursorpick","sticker","shatter","onecolor","phone"]]];
+const home=kinds.slice(1,-1);
+const $=i=>document.getElementById(i);
+const by=Object.fromEntries(fx.map(f=>[f.id,f]));
+const clip=id=>`<video src="clips/${id}.mp4" poster="clips/${id}.jpg" muted loop playsinline preload="none"></video>`;
+const vid=id=>`<button class="v" type="button" aria-label="${by[id].n}示範，點一下開關聲音">${clip(id)}<span>開聲音</span></button>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=$('box');
+const go=v=>v.play().catch(()=>{});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still&&!box.open)go(v);else v.pause()}),{threshold:.25});
+$('trio').innerHTML=['shatter','receipt','instant'].map(i=>`<button class="v" type="button" data-id="${i}" aria-label="看${by[i].n}">${clip(i)}</button>`).join('');
+$('list').innerHTML=home.map(k=>`<h3 class="grp" data-k="${home.indexOf(k)}" hidden>${k[0]}<small>${k[2].length} 招</small></h3>`).join('')+fx.map(f=>`<button class="card" type="button" data-id="${f.id}">${clip(f.id)}<b>${f.n}</b><i>${f.s}</i><em>${f.u}</em></button>`).join('');
+$('tabs').innerHTML=kinds.map((k,i)=>`<button type="button" data-i="${i}">${k[0]}<small>${k[2].length} 招</small></button>`).join('');
+const show=i=>{const[,say,ids]=kinds[i];$('say').textContent=say;
+  [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const L=$('list'),card=id=>L.querySelector(`[data-id=${id}]`),all=i===kinds.length-1;
+  L.classList.toggle('top',!i);L.querySelectorAll('.one').forEach(c=>c.classList.remove('one'));if(!i)card(ids[0]).classList.add('one');
+  L.querySelectorAll('.card').forEach(c=>c.hidden=!ids.includes(c.dataset.id));
+  const heads=[...L.querySelectorAll('.grp')].sort((a,b)=>a.dataset.k-b.dataset.k);
+  heads.forEach((h,k)=>{h.hidden=!all;if(all){L.append(h);home[k][2].forEach(id=>L.append(card(id)))}});
+  if(!all)ids.forEach(id=>L.append(card(id)))};
+show(0);
+/* 選完分類或搜尋，直接回到清單最上面；分類列會自己捲到選到的那個 */
+const top_=()=>{const y=Math.round($('say').parentNode.getBoundingClientRect().top+scrollY-$('nav').offsetHeight);if(Math.abs(scrollY-y)>2)scrollTo({top:y,behavior:'instant'})};
+const mid=b=>{const s=$('tabs');s.scrollTo({left:b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'})};
+const q=$('q');let now=0;
+const reset=()=>{q.value='';$('clear').hidden=true};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;reset();now=+b.dataset.i;show(now);mid(b);top_()});
+/* 搜尋：名字最前面，再來是一句話、適合的句子和分類，最後才是指令內文 */
+const low=s=>s.toLowerCase().replace(/臺/g,'台');
+const idx=fx.map(f=>({id:f.id,a:low(f.n),b:low(f.s),c:low(f.u+home.filter(k=>k[2].includes(f.id)).map(k=>k[0]).join(' ')),d:low(f.w+f.p)}));
+const find=()=>{const s=q.value.trim();$('clear').hidden=!q.value;if(!s){show(now);return}
+  const ws=low(s).split(/\s+/),L=$('list');
+  const hit=idx.map(o=>[o.id,Math.max(...ws.map(w=>o.a.includes(w)?0:o.b.includes(w)?1:o.c.includes(w)?2:w.length>1&&o.d.includes(w)?3:9))]).filter(x=>x[1]<9).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',false));L.classList.remove('top');
+  L.querySelectorAll('.grp').forEach(h=>h.hidden=true);
+  L.querySelectorAll('.card').forEach(c=>c.hidden=!hit.includes(c.dataset.id));
+  hit.forEach(id=>L.append(L.querySelector(`[data-id=${id}]`)));
+  $('say').textContent=hit.length?`「${s}」找到 ${hit.length} 招`:`找不到「${s}」。換短一點的詞，或從上面的分類找。`;top_()};
+q.addEventListener('input',e=>{if(!e.isComposing)find()});
+q.addEventListener('compositionend',find);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)q.blur()});
+$('clear').addEventListener('click',()=>{reset();show(now);q.focus()});
+const wall=()=>document.querySelectorAll('.card video,.trio video');
+wall().forEach(v=>io.observe(v));
+const open=id=>{const f=by[id];$('box-n').textContent=f.n;
+  $('box-in').innerHTML=`<article>${vid(id)}<div><p class="use">${f.u}</p><p class="why">${f.w}</p><p class="trap"><b>最容易做壞：</b>${f.t}</p>${f.c?`<p class="src">${f.c}</p>`:''}<div class="cmd"><div>貼給 Claude 的指令<button class="copy" type="button" data-k="fx">複製</button></div><pre id="p-fx"></pre></div><p class="first">第一次用？<a href="#start" id="to-start">先貼開工指令</a></p></div></article>`;
+  $('p-fx').textContent=f.p;wall().forEach(v=>v.pause());document.documentElement.style.overflow='hidden';box.showModal();box.scrollTop=0;
+  const b=$('box-in').querySelector('.v'),v=b.firstChild,t=b.lastChild;if(!still)go(v);
+  b.addEventListener('click',()=>{const on=v.muted;v.muted=!on;t.textContent=on?'關聲音':'開聲音';if(on)v.currentTime=0;go(v)});
+  $('to-start').addEventListener('click',()=>box.close());
+  try{history.pushState({fx:id},'')}catch{}};
+box.addEventListener('close',()=>{$('box-in').innerHTML='';document.documentElement.style.overflow='';
+  wall().forEach(v=>{io.unobserve(v);io.observe(v)});
+  try{if(history.state&&history.state.fx)history.replaceState(null,'')}catch{}});
+addEventListener('popstate',()=>{if(box.open)box.close()});
+$('shut').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+$('p-base').textContent=base;
+/* 「我想要完整版」只數次數，不記是誰；同一支手機只算一次 */
+const wantDone=()=>{$('want').disabled=true;$('want').textContent='收到了，謝謝你';$('want-say').textContent='準備好了，我會在 IG @chuanheng825 說。'};
+try{if(localStorage.getItem('want'))wantDone()}catch{}
+$('want').addEventListener('click',async()=>{const b=$('want');b.disabled=true;
+  try{const r=await fetch('https://quanheng-igbot.igbot.workers.dev/want',{method:'POST'});if(!r.ok)throw 0;try{localStorage.setItem('want','1')}catch{}wantDone()}
+  catch{b.disabled=false;$('want-say').textContent='沒有送出去，請再按一次。'}});
+/* 不管連結尾巴帶什麼，打開一律在首頁 */
+if(by[location.hash.slice(1)])try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+addEventListener('pageshow',e=>{if(e.persisted&&box.open)box.close()});
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const p=$('p-'+b.dataset.k);
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製'}
+  catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請按複製'}
+  setTimeout(()=>b.textContent='複製',2000)});
+}
+</script>
+</body>
+</html>
