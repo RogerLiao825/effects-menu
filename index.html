@@ -315,7 +315,7 @@ $('p-base').textContent=base;
 /* 「我想要完整版」有兩顆（10 招下面、最下面），算同一個；只數次數，不記是誰，同一支手機只算一次 */
 const wants=[...document.querySelectorAll('.want')],says=[...document.querySelectorAll('.want-say')];
 const wantSet=(off,msg)=>{wants.forEach(b=>b.disabled=off);says.forEach(p=>p.textContent=msg)};
-const wantDone=()=>{wants.forEach(b=>b.textContent='收到了，謝謝你');wantSet(true,'準備好了，我會在 IG @chuanheng825 說。')};
+const wantDone=()=>{wants.forEach(b=>b.textContent='收到了，謝謝你');wantSet(true,'等完整版準備好，我會在 IG @chuanheng825 說。')};
 try{if(localStorage.getItem('want'))wantDone()}catch{}
 wants.forEach(w=>w.addEventListener('click',async()=>{wantSet(true,'');
   try{const r=await fetch('https://quanheng-igbot.igbot.workers.dev/want',{method:'POST'});if(!r.ok)throw 0;try{localStorage.setItem('want','1')}catch{}wantDone()}
