@@ -88,7 +88,7 @@ footer ul{padding-left:1.2em;margin-top:12px;max-width:46em}
 @media(min-width:761px) and (max-width:999px){.nav{position:static}}
 @media(max-width:760px){header .in,.start .in{grid-template-columns:minmax(0,1fr)}header .in{padding-block:26px}header p{margin-top:10px;font-size:16px}header .in{gap:20px}.trio{gap:8px}.trio .v{aspect-ratio:3/4;border-radius:10px}.trio .v:nth-child(n){margin-top:0}.trio .v video{object-position:50% 22%}#list.top .card.one{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;grid-template-rows:auto auto 1fr}#list.top .card.one video{grid-row:1/4}#list.top .card.one b{font-size:24px;margin-top:4px}#list.top .card.one b::before{display:grid;margin:0 0 10px}#list.top .card.one i{font-size:16px}#list.top .card.one em{display:block;font-style:normal;font-size:15px;line-height:1.6;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}h2{font-size:26px}.pick{padding-top:22px}.nav{margin-top:10px;padding-block:8px}.find{max-width:none}.tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:8px -20px 0;padding:2px 20px}.tabs::-webkit-scrollbar{display:none}.tabs button{font-size:15px}#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.card b{font-size:17px}dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}article{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 16px 32px}article>.v{max-width:220px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.nav{display:none}.more{margin-top:44px;padding-block:44px;border-top:3px solid var(--ink);text-align:center}.more.mid{margin-top:20px;padding-block:32px 8px}.more p{margin-top:10px}.more button{margin-top:20px;min-height:52px;padding:8px 26px;border:0;border-radius:10px;background:#F7812E;color:#15140f;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}.more button:disabled{background:var(--box);color:inherit;cursor:default}
+.nav{display:none}.more{margin-top:44px;padding-block:44px;border-top:3px solid var(--ink);text-align:center}.more.mid{margin-top:20px;padding-block:32px 8px}.more p{margin-top:10px}.more .btn{display:inline-flex;align-items:center;margin-top:20px;min-height:52px;padding:8px 26px;border-radius:10px;background:#F7812E;color:#15140f;font-size:18px;font-weight:700;text-decoration:none}.more .btn:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -106,7 +106,7 @@ footer ul{padding-left:1.2em;margin-top:12px;max-width:46em}
   <div class="tabs" id="tabs"></div>
 </div></div>
 <div class="in res"><p id="say" aria-live="polite"></p><div id="list"></div></div>
-<div class="more mid"><div class="in"><h2>這 15 招不夠用？</h2><p>完整版有 165 招，還沒開賣。想要的話按一下，讓我知道。</p><button type="button" class="want">我想要完整版</button><p class="note want-say" aria-live="polite"></p></div></div>
+<div class="more mid"><div class="in"><h2>這 15 招不夠用？</h2><p>完整版有 165 招，直接打開就能看，不用錢。</p><a class="btn" href="full/">看完整版 165 招</a></div></div>
 </main>
 
 <section class="start" id="start"><div class="in">
@@ -120,7 +120,7 @@ footer ul{padding-left:1.2em;margin-top:12px;max-width:46em}
   <div class="cmd"><div>開工指令<button class="copy" id="copy-base" data-k="base">複製</button></div><pre id="p-base"></pre></div>
 </div></section>
 
-<section class="more"><div class="in"><h2>完整版有 165 招</h2><p>完整版還沒開賣。想要的話按一下，讓我知道有多少人想要。</p><button type="button" class="want">我想要完整版</button><p class="note want-say" aria-live="polite"></p></div></section>
+<section class="more"><div class="in"><h2>完整版有 165 招</h2><p>直接打開就能看，不用錢。</p><a class="btn" href="full/">看完整版 165 招</a></div></section>
 
 <footer><div class="in"><h2>讓畫面不像套版的 5 件事</h2><ul>
   <li>這裡給的是做法，不是長相。背景、顏色、道具要跟著你的主題換。</li>
@@ -348,14 +348,6 @@ $('shut').addEventListener('click',()=>box.close());
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
 $('p-base').textContent=base;
-/* 「我想要完整版」有兩顆（15 招下面、最下面），算同一個；只數次數，不記是誰，同一支手機只算一次 */
-const wants=[...document.querySelectorAll('.want')],says=[...document.querySelectorAll('.want-say')];
-const wantSet=(off,msg)=>{wants.forEach(b=>b.disabled=off);says.forEach(p=>p.textContent=msg)};
-const wantDone=()=>{wants.forEach(b=>b.textContent='收到了，謝謝你');wantSet(true,'等完整版準備好，我會在 IG @chuanheng825 說。')};
-try{if(localStorage.getItem('want'))wantDone()}catch{}
-wants.forEach(w=>w.addEventListener('click',async()=>{wantSet(true,'');
-  try{const r=await fetch('https://quanheng-igbot.igbot.workers.dev/want',{method:'POST'});if(!r.ok)throw 0;try{localStorage.setItem('want','1')}catch{}wantDone()}
-  catch{wantSet(false,'沒有送出去，請再按一次。')}}));
 /* 不管連結尾巴帶什麼，打開一律在首頁 */
 if(by[location.hash.slice(1)])try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 addEventListener('pageshow',e=>{if(e.persisted&&box.open)box.close()});
